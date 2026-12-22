@@ -98,7 +98,7 @@ The smoke test sends a synthetic prompt. The client defaults to `https://opencod
 Required environment:
 
 ```bash
-export GITHUB_REPOSITORY='AnuragBathani/capstone'
+export GITHUB_REPOSITORY='AnuragBathani/shipops'
 export GH_TOKEN='a-token-with-actions-read-and-pr-write'
 export OPENCODE_GO_API_KEY='your-opencode-go-key'
 ```

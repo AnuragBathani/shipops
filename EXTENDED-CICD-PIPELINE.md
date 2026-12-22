@@ -1,6 +1,6 @@
 # Extended CI/CD and SecOps Pipeline
 
-[![Capstone pipeline flowchart by GitHub event](cicd-diagrams/01-master-architecture.png)](cicd-diagrams/01-master-architecture.svg)
+[![ShipOps pipeline flowchart by GitHub event](cicd-diagrams/01-master-architecture.png)](cicd-diagrams/01-master-architecture.svg)
 
 [Detailed workflow flowcharts](cicd-diagrams/README.md#detailed-flowcharts)
 

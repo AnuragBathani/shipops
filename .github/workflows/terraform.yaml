@@ -107,7 +107,7 @@ jobs:
             -backend-config="bucket=${STATE_BUCKET}" \
             -backend-config="key=eks/production/terraform.tfstate" \
             -backend-config="region=us-east-1" \
-            -backend-config="dynamodb_table=capstone-tfstate-lock" \
+            -backend-config="dynamodb_table=shipops-tfstate-lock" \
             -backend-config="encrypt=true"
 
       - name: terraform plan
@@ -164,7 +164,7 @@ jobs:
             -backend-config="bucket=${STATE_BUCKET}" \
             -backend-config="key=eks/production/terraform.tfstate" \
             -backend-config="region=us-east-1" \
-            -backend-config="dynamodb_table=capstone-tfstate-lock" \
+            -backend-config="dynamodb_table=shipops-tfstate-lock" \
             -backend-config="encrypt=true"
 
       - name: terraform ${{ inputs.action }}

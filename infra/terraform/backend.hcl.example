@@ -2,8 +2,8 @@
 #   terraform init -backend-config=backend.hcl
 #
 # backend.hcl itself is gitignored -- it names your state bucket.
-bucket         = "capstone-tfstate-CHANGEME"
+bucket         = "shipops-tfstate-CHANGEME"
 key            = "eks/production/terraform.tfstate"
 region         = "us-east-1"
-dynamodb_table = "capstone-tfstate-lock"
+dynamodb_table = "shipops-tfstate-lock"
 encrypt        = true

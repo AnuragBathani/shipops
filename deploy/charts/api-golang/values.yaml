@@ -4,7 +4,7 @@
 replicaCount: 1
 
 image:
-  repository: anuragbathani/devops-directive-docker-course-api-golang
+  repository: anuragbathani/shipops-api-golang
   tag: latest
   pullPolicy: IfNotPresent
 
@@ -14,7 +14,7 @@ image:
 dbMigrator:
   enabled: true
   image:
-    repository: anuragbathani/devops-directive-kubernetes-course-db-migrator
+    repository: anuragbathani/shipops-db-migrator
     tag: latest
 
 service:

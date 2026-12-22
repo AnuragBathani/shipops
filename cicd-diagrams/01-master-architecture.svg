@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title description" font-family="Liberation Sans, Arial, sans-serif">
-<title id="title">Capstone Pipeline Overview</title>
+<title id="title">ShipOps Pipeline Overview</title>
 <desc id="description">GitHub events, workflows, and deployment handoffs</desc>
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10L2.5 5Z" fill="#536984"/></marker>
 </defs>
 <rect x="0" y="0" width="1280" height="800" rx="0" fill="#ffffff" stroke="none"/>
-<text x="36" y="57" font-size="34" fill="#14243c" font-weight="700" text-anchor="start" letter-spacing="0">Capstone Pipeline Overview</text>
+<text x="36" y="57" font-size="34" fill="#14243c" font-weight="700" text-anchor="start" letter-spacing="0">ShipOps Pipeline Overview</text>
 <polyline points="236,126 286,126" fill="none" stroke="#536984" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <polyline points="391,156 391,200 136,200 136,224" fill="none" stroke="#536984" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
 <polyline points="496,126 532,126 532,166 612,166" fill="none" stroke="#536984" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>

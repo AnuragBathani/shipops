@@ -1,7 +1,7 @@
 version: "3"
 
 env:
-  CLUSTER_NAME: devops-directive-gha-course
+  CLUSTER_NAME: shipops
   CIVO_REGION: NYC1
   # Set default gum style options
   BORDER: double

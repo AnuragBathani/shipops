@@ -1,4 +1,4 @@
-"""Generate the Capstone diagram pack from diagram_specs.py."""
+"""Generate the ShipOps diagram pack from diagram_specs.py."""
 
 import argparse
 from html import escape

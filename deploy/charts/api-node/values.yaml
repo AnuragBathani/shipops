@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  repository: anuragbathani/devops-directive-docker-course-api-node
+  repository: anuragbathani/shipops-api-node
   tag: latest
   pullPolicy: IfNotPresent
 

@@ -36,7 +36,7 @@ so it must run first and keeps its own state **locally** — that is why
 ```bash
 cd infra/terraform/bootstrap
 terraform init
-terraform apply -var="state_bucket_name=capstone-tfstate-<your-suffix>"
+terraform apply -var="state_bucket_name=shipops-tfstate-<your-suffix>"
 ```
 
 S3 bucket names are globally unique across all AWS accounts, so pick a suffix.
@@ -53,7 +53,7 @@ terraform apply -var-file=env/production.tfvars
 Then point kubectl at it:
 
 ```bash
-aws eks update-kubeconfig --name capstone-production --region us-east-1
+aws eks update-kubeconfig --name shipops-production --region us-east-1
 ```
 
 ## Sizing: this is a learning cluster

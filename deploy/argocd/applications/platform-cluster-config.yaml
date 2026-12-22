@@ -12,7 +12,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/AnuragBathani/capstone.git
+    repoURL: https://github.com/AnuragBathani/shipops.git
     targetRevision: main
     path: deploy/argocd/platform
   destination:

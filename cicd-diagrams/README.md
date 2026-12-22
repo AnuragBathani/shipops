@@ -1,6 +1,6 @@
-# Capstone pipeline flowcharts
+# ShipOps pipeline flowcharts
 
-[![Capstone Pipeline Overview](01-master-architecture.png)](01-master-architecture.svg)
+[![ShipOps Pipeline Overview](01-master-architecture.png)](01-master-architecture.svg)
 
 [Master SVG](01-master-architecture.svg) · [PNG](01-master-architecture.png) · [Mermaid](01-master-architecture.mmd)
 

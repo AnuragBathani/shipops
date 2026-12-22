@@ -35,7 +35,7 @@ def test_error_normalization_removes_unstable_values():
 
 
 def test_repository_file_rejects_path_traversal_without_network():
-    client = GitHubClient(GitHubConfig(repository="acme/capstone", token="secret"))
+    client = GitHubClient(GitHubConfig(repository="acme/shipops", token="secret"))
     with pytest.raises(Exception, match="Unsafe repository file path"):
         client.read_repository_file("../.env", "abc1234", 1000)
 
@@ -45,7 +45,7 @@ def test_repository_tool_rejects_unrelated_sensitive_file():
         raise AssertionError("Unrelated files must not reach the GitHub API")
 
     github = GitHubClient(
-        GitHubConfig(repository="acme/capstone", token="secret"),
+        GitHubConfig(repository="acme/shipops", token="secret"),
         transport=httpx.MockTransport(forbidden),
     )
     tools = ReadOnlyTools(github, _bundle(), AgentPolicy())
@@ -84,7 +84,7 @@ def test_deepseek_retries_retryable_response():
 
 def _bundle():
     context = RunContext(
-        repository="acme/capstone",
+        repository="acme/shipops",
         run_id=1,
         run_attempt=1,
         workflow_name="Run Tests",

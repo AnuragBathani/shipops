@@ -94,7 +94,7 @@ Not in the current rollout, in rough priority order:
 1. **Workflow shell injection** — `build-push.yaml` and `update-gitops-manifests.yaml`
    interpolate `${{ inputs.version }}` and similar directly into `run:` blocks, in jobs
    that hold the deploy PAT. `version` is a free-form `workflow_dispatch` string.
-2. **Deploy PAT scope** — `GHA_CAPSTONE_PERSONAL_ACCESS_TOKEN` is a long-lived
+2. **Deploy PAT scope** — `GHA_SHIPOPS_PERSONAL_ACCESS_TOKEN` is a long-lived
    user-scoped token reaching four workflows.
 3. **SHA-pin the remaining actions** — `dorny/paths-filter`, `gitleaks/gitleaks-action`,
    `docker/setup-buildx-action`, and the scanner actions added here are still on mutable

@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  repository: anuragbathani/devops-directive-kubernetes-course-load-generator-python
+  repository: anuragbathani/shipops-load-generator-python
   tag: latest
   pullPolicy: Always
 

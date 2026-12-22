@@ -16,5 +16,5 @@ variable "state_bucket_name" {
 variable "lock_table_name" {
   description = "DynamoDB table used for state locking."
   type        = string
-  default     = "capstone-tfstate-lock"
+  default     = "shipops-tfstate-lock"
 }

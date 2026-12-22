@@ -167,7 +167,7 @@ def test_end_to_end_deepseek_tool_call_and_idempotent_pr_publication(
         )
 
     github = GitHubClient(
-        GitHubConfig(repository="acme/capstone", token="test-github-token"),
+        GitHubConfig(repository="acme/shipops", token="test-github-token"),
         transport=httpx.MockTransport(github_handler),
     )
     deepseek = DeepSeekClient(
@@ -249,7 +249,7 @@ def test_network_failure_uses_deterministic_fast_path(tmp_path):
         )
 
     github = GitHubClient(
-        GitHubConfig(repository="acme/capstone", token="test-github-token"),
+        GitHubConfig(repository="acme/shipops", token="test-github-token"),
         transport=httpx.MockTransport(github_handler),
     )
     deepseek = DeepSeekClient(
@@ -324,7 +324,7 @@ def test_unsupported_model_file_claim_falls_back(tmp_path):
     envelope = investigate_run(
         123,
         GitHubClient(
-            GitHubConfig(repository="acme/capstone", token="test-github-token"),
+            GitHubConfig(repository="acme/shipops", token="test-github-token"),
             transport=httpx.MockTransport(github_handler),
         ),
         AgentPolicy(),

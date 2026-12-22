@@ -26,7 +26,7 @@ def test_main_branch_failure_creates_then_updates_issue():
 
     envelope = InvestigationEnvelope(
         metadata=InvestigationMetadata(
-            repository="acme/capstone",
+            repository="acme/shipops",
             run_id=123,
             run_attempt=1,
             head_sha="abc1234",
@@ -48,7 +48,7 @@ def test_main_branch_failure_creates_then_updates_issue():
         ),
     )
     client = GitHubClient(
-        GitHubConfig(repository="acme/capstone", token="token"),
+        GitHubConfig(repository="acme/shipops", token="token"),
         transport=httpx.MockTransport(handler),
     )
 

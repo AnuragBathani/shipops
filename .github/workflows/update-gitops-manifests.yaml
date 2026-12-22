@@ -58,7 +58,7 @@ jobs:
           # with GH013. checkout persists whatever token it is given and the later
           # `git push` reuses it, so authenticating as the PAT owner (a Repository
           # admin) is what satisfies the bypass list.
-          token: ${{ secrets.GHA_CAPSTONE_PERSONAL_ACCESS_TOKEN }}
+          token: ${{ secrets.GHA_SHIPOPS_PERSONAL_ACCESS_TOKEN }}
 
       - name: Set up Task
         uses: ./.github/actions/setup-dependencies

@@ -1,10 +1,10 @@
-# Capstone
+# ShipOps
 
 **A full-stack demo with an end-to-end delivery pipeline.** A React dashboard shows the database time and request counts from Go and Node.js APIs backed by PostgreSQL. The same repository tests and scans changes in GitHub Actions, publishes container images, deploys them to Amazon EKS with Argo CD, and investigates failed test runs.
 
 [Quickstart](#quickstart) · [Architecture](#architecture) · [Project structure](#project-structure) · [Testing](#testing) · [CI/CD and security](#cicd-and-security) · [Deploy to AWS](#deploy-to-aws) · [Contributing](#contributing)
 
-![Capstone dashboard showing database time and request counts for the Go and Node.js APIs](readme-assets/screenshot.png)
+![ShipOps dashboard showing database time and request counts for the Go and Node.js APIs](readme-assets/screenshot.png)
 
 ## Quickstart
 
@@ -13,16 +13,16 @@ You’ll need **Docker**, **Go 1.19+**, **Node.js 24**, and **npm 11**. Start ea
 ### 1. Clone the repository and start PostgreSQL
 
 ```bash
-git clone https://github.com/AnuragBathani/capstone.git
-cd capstone
+git clone https://github.com/AnuragBathani/shipops.git
+cd shipops
 
-docker run --rm -d --name capstone-postgres \
+docker run --rm -d --name shipops-postgres \
   -e POSTGRES_PASSWORD=foobarbaz \
   -p 127.0.0.1:5432:5432 \
   --mount "type=bind,source=$PWD/services/other/api-golang-migrator/migrations/000001_create_users_table.up.sql,target=/docker-entrypoint-initdb.d/01-create-request.sql,readonly" \
   postgres:16.3-alpine
 
-docker exec capstone-postgres pg_isready -h 127.0.0.1 -U postgres
+docker exec shipops-postgres pg_isready -h 127.0.0.1 -U postgres
 ```
 
 Repeat the last command until PostgreSQL accepts connections. The container runs the mounted SQL migration during database initialization.
@@ -69,7 +69,7 @@ poetry install --no-root
 API_URL=http://localhost:8000/ DELAY_MS=1000 poetry run python main.py
 ```
 
-Stop each process with Ctrl+C and run `docker stop capstone-postgres` to remove the temporary database container.
+Stop each process with Ctrl+C and run `docker stop shipops-postgres` to remove the temporary database container.
 
 ## Architecture
 
@@ -145,7 +145,7 @@ python3 -m venv .venv
 
 ## CI/CD and security
 
-[![Capstone pipeline from pull request checks through staging, production, and failure investigation](cicd-diagrams/01-master-architecture.png)](cicd-diagrams/01-master-architecture.svg)
+[![ShipOps pipeline from pull request checks through staging, production, and failure investigation](cicd-diagrams/01-master-architecture.png)](cicd-diagrams/01-master-architecture.svg)
 
 | Event | What happens |
 | --- | --- |
@@ -168,7 +168,7 @@ The investigator downloads failed-job logs, redacts sensitive values, and extrac
 
 The deployment assumes an AWS account, Terraform, the AWS CLI, and `kubectl`. Terraform provisions the VPC and EKS cluster and installs Argo CD and the AWS Load Balancer Controller. The Terraform workflow validates and plans infrastructure changes. Apply and destroy are available through manual dispatch using the `production-infra` GitHub environment. [Terraform setup and state bootstrap](infra/terraform/README.md)
 
-1. **Configure the GitHub workflows.** Use `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` for image publishing, `GHA_CAPSTONE_PERSONAL_ACCESS_TOKEN` for release and GitOps operations, and `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `TF_STATE_BUCKET` for Terraform. The investigator uses the GitHub token and optionally `DEEPSEEK_API_KEY`. For a fork, update the Argo CD repository URLs and the image repositories in the service Taskfiles and Helm values.
+1. **Configure the GitHub workflows.** Use `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` for image publishing, `GHA_SHIPOPS_PERSONAL_ACCESS_TOKEN` for release and GitOps operations, and `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `TF_STATE_BUCKET` for Terraform. The investigator uses the GitHub token and optionally `DEEPSEEK_API_KEY`. For a fork, update the Argo CD repository URLs and the image repositories in the service Taskfiles and Helm values.
 2. **Prepare the environments.** On a shared cluster, set `ingress.host` in the React, Go API, and Node.js API values to a distinct hostname for each environment. The checked-in staging values inherit the production database and load-generator targets. Set each staging API’s `database.host` to the PostgreSQL service in `postgres-staging` and the staging load generator’s `target.apiUrl` to the API service in `demo-app-staging`. The charts include demo database credentials. Supply managed credentials for a shared deployment. [Helm and Argo CD configuration](deploy/README.md)
 3. **Bootstrap Argo CD.** Once Terraform is applied and your kubeconfig points to the EKS cluster, apply the root Application. Argo CD installs HAProxy and CloudNativePG and reconciles the application workloads.
 
@@ -185,7 +185,7 @@ The deployment assumes an AWS account, Terraform, the AWS CLI, and `kubectl`. Te
 | Symptom | What to check |
 | --- | --- |
 | The dashboard loads but an API result fails | Confirm both APIs are running on ports `8000` and `3000`. Call the API’s `/` directly with `curl` to distinguish an API or database error from a proxy error. |
-| An API reports a missing `request` table | Check `docker logs capstone-postgres` for migration output and confirm the SQL bind mount points to the file in this checkout. |
+| An API reports a missing `request` table | Check `docker logs shipops-postgres` for migration output and confirm the SQL bind mount points to the file in this checkout. |
 | An Argo CD sync stalls at the migration | Inspect the Go API’s PreSync Job logs and check that the CloudNativePG cluster is ready and reachable from the application namespace. |
 | An image is published without a rollout | Check the target environment’s tag in Helm values and the Argo CD sync status. Manual image builds target `development`, while the checked-in ApplicationSets cover staging and production. |
 
@@ -195,4 +195,4 @@ Run the tests for the services you changed, use Conventional Commit subjects suc
 
 ## License and credits
 
-Capstone builds on the DevOps Directive GitHub Actions course. The repository license permits personal, educational, and other non-commercial use of the code. See the license for the full terms. [Course repository](https://github.com/sidpalas/devops-directive-github-actions-course) · [License](LICENSE)
+ShipOps builds on the DevOps Directive GitHub Actions course. The repository license permits personal, educational, and other non-commercial use of the code. See the license for the full terms. [Course repository](https://github.com/sidpalas/devops-directive-github-actions-course) · [License](LICENSE)

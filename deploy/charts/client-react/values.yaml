@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  repository: anuragbathani/devops-directive-docker-course-client-react-nginx
+  repository: anuragbathani/shipops-client-react-nginx
   tag: latest
   pullPolicy: IfNotPresent
 

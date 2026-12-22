@@ -1,4 +1,4 @@
-"""Content and coordinates for the Capstone diagram pack."""
+"""Content and coordinates for the ShipOps diagram pack."""
 
 from dataclasses import dataclass
 
@@ -40,7 +40,7 @@ class Diagram:
 
 MASTER = Diagram(
     "01-master-architecture",
-    "Capstone Pipeline Overview",
+    "ShipOps Pipeline Overview",
     "GitHub events, workflows, and deployment handoffs",
     800,
     cards=(

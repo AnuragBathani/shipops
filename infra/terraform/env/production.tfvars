@@ -4,7 +4,7 @@
 
 environment     = "production"
 region          = "us-east-1"
-cluster_name    = "capstone"
+cluster_name    = "shipops"
 cluster_version = "1.31"
 
 # 2 AZs is the EKS minimum. A third only buys resilience we do not need.

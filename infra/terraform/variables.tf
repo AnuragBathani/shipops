@@ -18,7 +18,7 @@ variable "environment" {
 variable "cluster_name" {
   description = "EKS cluster name."
   type        = string
-  default     = "capstone"
+  default     = "shipops"
 }
 
 variable "cluster_version" {
