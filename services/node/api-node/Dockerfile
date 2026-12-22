@@ -1,6 +1,6 @@
 # Pin specific version for stability
 # Use slim for reduced image size
-FROM node:24.8-bullseye-slim AS base
+FROM node:26.8-bullseye-slim AS base
 
 # Set NODE_ENV
 ENV NODE_ENV production
