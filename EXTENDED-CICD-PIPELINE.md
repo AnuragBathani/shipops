@@ -67,7 +67,7 @@ Manual image builds target `development`. The repository has tag markers and Arg
 ### 6. Failure investigation and maintenance
 
 - Automatic investigations start after **Run Tests** fails or times out and use trusted default-branch code. Manual dispatch accepts a run ID and attempt. The investigator fetches failed jobs from the latest attempt and records the requested attempt separately. It redacts and parses logs, optionally uses bounded DeepSeek analysis, and creates or updates a PR comment or issue by fingerprint. [Investigator workflow](.github/workflows/agent-investigate.yaml)
-- [`.github/dependabot.yml`](.github/dependabot.yml) opens weekly Go, npm, Python, Docker, and GitHub Actions update PRs; those PRs enter the normal CI/SecOps path.
+- [`.github/dependabot.yml`](.github/dependabot.yml) checks Go, npm, Python, Docker, and GitHub Actions monthly. Each configuration allows one open version update PR at a time. Dependabot groups minor and patch updates and proposes major upgrades separately. Security updates follow their own schedule and limits.
 - [`close-stale-issues-and-prs.yaml`](.github/workflows/close-stale-issues-and-prs.yaml) runs nightly or manually and marks/closes inactive issues and PRs after 30 days.
 - All 12 workflows support `workflow_dispatch`.
 
