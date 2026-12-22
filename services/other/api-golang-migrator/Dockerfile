@@ -1,3 +1,3 @@
-FROM migrate/migrate:v4.17.1
+FROM migrate/migrate:v4.20.1
 
 COPY ./migrations/* /app/migrations/
