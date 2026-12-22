@@ -44,7 +44,7 @@ jobs:
 
             - name: Set up Node.js
               if: ${{ startsWith(matrix.service, 'services/node') || startsWith(matrix.service, 'services/react') }}
-              uses: actions/setup-node@d7a11313b581b306c961b506cfc8971208bb03f6 #4.4.0
+              uses: actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1 #4.4.0
               with:
                 node-version-file: ${{ matrix.service }}/package.json
                 cache: "npm"
